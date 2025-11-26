@@ -1,0 +1,76 @@
+@use 'variables';
+
+.event {
+    padding: 80px 0;
+    // ALTERAÇÃO: Garante que o texto dentro das seções seja claro
+    color: #fff; 
+
+    // --- Seções de Atrações (Gradientes Temáticos) ---
+
+    &--cocktail { // Seção Cocktail Lounge
+        // Gradiente principal escuro para o fundo
+        background-image: linear-gradient(variables.$gotham-night, variables.$bat-yellow);
+    }
+        
+    &--batcave { // Seção Batcave Experience
+        // Base escura com um toque tecnológico (cinza chumbo para azul escuro/noturno)
+        background-image: linear-gradient(variables.$bat-yellow, variables.$joker-purple);
+    }
+
+    &--galeria-viloes { // Seção Galeria de Vilões
+        // Gradiente escuro com um toque do Roxo do Coringa
+        background-image: linear-gradient(variables.$joker-purple, variables.$bat-yellow);
+    }
+
+    &--chamado { // Seção RSVP/O Chamado (Confirmação)
+        // Gradiente escuro com toque de Alerta / Bat-Sinal (Amarelo)
+        background-image: linear-gradient(variables.$bat-yellow, variables.$gotham-night);
+    }
+
+    // --- Estrutura e Estilo ---
+
+    &--image-left {
+        .container {
+            flex-direction: row-reverse;
+        }
+    }
+
+    .container {
+        display: flex;
+        gap: 40px;
+    }
+
+    &__image {
+        max-width: 360px;
+    }
+
+    &__details {
+
+        &__title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            // ALTERAÇÃO: Destaque sutil para títulos (ex: amarelo do Bat-Sinal)
+            color: variables.$bat-yellow; 
+        }
+
+        &__description {
+            line-height: 22px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .container {
+            display: block;
+        }
+
+        &__image {
+            width: 100%;
+        }
+
+        &__details {
+            margin-right: 0;
+            margin-bottom: 16px;
+        }
+    }
+}

@@ -1,0 +1,35 @@
+@use '../variables';
+
+.button {
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+    // Adiciona uma leve borda arredondada, se quiser um visual mais "tecnológico/moderno"
+    border-radius: 4px; 
+    transition: background-color 0.3s ease; // Para um efeito de hover suave
+
+    &--primary {
+        // ALTERAÇÃO: Cor do texto escuro, para forte contraste no amarelo
+        color: #000; 
+        // ALTERAÇÃO: Fundo Amarelo/Dourado (Bat-Sinal) para ação/CTA
+        background-color: variables.$bat-yellow;
+    }
+
+    // Sugestão de efeito Hover para reforçar o destaque
+    &--primary:hover {
+        background-color: (variables.$bat-yellow, 10%); // Escurece levemente o amarelo no hover
+    }
+
+    @media (max-width: 640px) {
+        display: block;
+        width: 100%;
+    }
+
+    @media (max-width: 1024px) {
+        display: flex;
+        align-items: center;
+    }
+}
